@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07111c"><title>YKK | MOD — Admin</title><link rel="icon" href="logo-ykk-mod.jpg"><link rel="stylesheet" href="style.css"><script src="https://unpkg.com/lucide@latest"></script></head>
+<body class="admin-body">
+<div class="admin-layout">
+<aside class="admin-sidebar" id="adminSidebar">
+  <a class="brand" href="admin.html"><img src="logo-ykk-mod.jpg"><span><b>YKK <em>| MOD</em></b><small>ADMIN CONTROL</small></span></a>
+  <div class="side-caption">WORKSPACE</div>
+  <button class="side-link active" data-view="overview"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+  <button class="side-link" data-view="requests"><i data-lucide="inbox"></i> Request APK <span class="side-badge" id="pendingBadge">0</span></button>
+  <button class="side-link" data-view="catalog"><i data-lucide="package"></i> Daftar APK</button>
+  <button class="side-link" data-view="bugs"><i data-lucide="bug"></i> Laporan Bug <span class="side-badge" id="bugNewBadge">0</span></button>
+  <div class="side-caption">TOOLS</div>
+  <button class="side-link" id="adminExport"><i data-lucide="database"></i> Backup database</button>
+  <a class="side-link" href="index.html" target="_blank"><i data-lucide="external-link"></i> Buka Member Web</a>
+  <div class="sidebar-bottom"><span class="live-dot"></span> Database browser aktif <small>YKK v2.0</small></div>
+</aside>
+<div class="admin-main">
+<header class="admin-topbar"><button class="icon-button mobile-menu" id="adminMenu"><i data-lucide="menu"></i></button><div><small class="overline">YKK | MOD MANAGEMENT</small><h1 id="adminTitle">Dashboard</h1></div><div class="top-right"><span class="admin-label"><i data-lucide="shield-check"></i> ADMIN</span><div class="admin-avatar">A</div></div></header>
+<main>
+<section class="admin-view active" id="view-overview">
+  <div class="admin-hero"><div><span class="hero-tag"><i data-lucide="zap"></i> ADMIN WORKSPACE</span><h2>Request masuk,<br><span>kontrol di tanganmu.</span></h2><p>Kelola pengajuan APK member dengan alur yang jelas.</p></div><img src="logo-ykk-mod.jpg" alt="YKK MOD"></div>
+  <div class="admin-stats">
+    <article><span>Total Request</span><b id="totalRequests">0</b><small>Semua pengajuan</small><i data-lucide="inbox"></i></article>
+    <article><span>Pending</span><b id="pendingRequests">0</b><small>Menunggu pemeriksaan</small><i data-lucide="clock-3"></i></article>
+    <article><span>Approved</span><b id="approvedRequests">0</b><small>Disetujui admin</small><i data-lucide="badge-check"></i></article>
+    <article><span>Ditolak</span><b id="rejectedRequests">0</b><small>Pengajuan ditolak</small><i data-lucide="ban"></i></article>
+  </div>
+  <div class="admin-section-head"><div><small class="overline">NEEDS ATTENTION</small><h3>Request terbaru</h3></div><button class="outline-button" data-open-view="requests">Lihat semua <i data-lucide="arrow-right"></i></button></div>
+  <div id="recentRequests" class="admin-request-list"></div>
+</section>
+
+<section class="admin-view" id="view-requests">
+  <div class="view-heading"><div><small class="overline">MEMBER SUBMISSIONS</small><h2>Request APK</h2><p>Periksa detail aplikasi sebelum menentukan keputusan.</p></div></div>
+  <div class="admin-filters"><label class="admin-search"><i data-lucide="search"></i><input id="adminRequestSearch" placeholder="Cari nama APK atau member..."></label><select id="requestStatusFilter"><option value="all">Semua status</option><option value="Pending">Pending</option><option value="Approved">Approved</option><option value="Rejected">Ditolak</option></select></div>
+  <div class="table-wrap"><table><thead><tr><th>APLIKASI</th><th>ISI MOD</th><th>MEMBER</th><th>TANGGAL</th><th>STATUS</th><th>AKSI</th></tr></thead><tbody id="requestTable"></tbody></table></div>
+  <div id="emptyAdminRequests" class="admin-empty hidden"><i data-lucide="inbox"></i><b>Belum ada request</b><span>Request dari member akan muncul di sini.</span></div>
+</section>
+
+
+<section class="admin-view" id="view-bugs">
+  <div class="view-heading"><div><small class="overline">MEMBER FEEDBACK</small><h2>Laporan Bug</h2><p>Periksa masalah yang dilaporkan member dan perbarui status penanganannya.</p></div></div>
+  <div class="admin-filters"><label class="admin-search"><i data-lucide="search"></i><input id="bugSearch" placeholder="Cari aplikasi atau laporan..."></label><select id="bugStatusFilter"><option value="all">Semua status</option><option value="New">Baru</option><option value="In Progress">Diproses</option><option value="Resolved">Selesai</option></select></div>
+  <div id="bugReportList" class="admin-request-list"></div>
+  <div id="emptyBugReports" class="admin-empty hidden"><i data-lucide="bug"></i><b>Belum ada laporan bug</b><span>Laporan dari member akan muncul di sini.</span></div>
+</section>
+
+<section class="admin-view" id="view-catalog">
+  <div class="view-heading"><div><small class="overline">PUBLISHED LIBRARY</small><h2>Daftar APK</h2><p>APK yang disetujui dapat ditampilkan di katalog member.</p></div><button class="solid-button" id="newApk"><i data-lucide="plus"></i> Tambah APK</button></div>
+  <div class="admin-filters"><label class="admin-search"><i data-lucide="search"></i><input id="adminApkSearch" placeholder="Cari APK..."></label><select id="adminApkStatus"><option value="all">Semua status</option><option value="Published">Published</option><option value="Coming Soon">Coming Soon</option></select></div>
+  <div class="admin-apk-grid" id="adminApkGrid"></div>
+  <div id="emptyAdminApks" class="admin-empty hidden"><i data-lucide="package-open"></i><b>Belum ada APK</b><span>Tambahkan APK untuk ditampilkan ke member.</span></div>
+</section>
+</main>
+<footer class="admin-footer">© 2026 YKK | MOD <span>ADMIN PANEL · FIREBASE CLOUD</span></footer>
+</div></div>
+
+<dialog class="panel-dialog" id="decisionDialog"><form id="decisionForm"><div class="dialog-head"><div><small class="overline">REVIEW REQUEST</small><h3 id="decisionName">Request APK</h3></div><button type="button" class="icon-button" data-close="decisionDialog"><i data-lucide="x"></i></button></div><input type="hidden" id="decisionId"><div class="review-details" id="reviewDetails"></div><label class="form-label">Catatan admin (opsional)<textarea id="adminNote" rows="3" placeholder="Alasan keputusan / catatan untuk member"></textarea></label><div class="decision-actions"><button type="button" class="decision-btn reject" data-status="Rejected"><i data-lucide="x-circle"></i> Tolak</button><button type="button" class="decision-btn pending" data-status="Pending"><i data-lucide="clock"></i> Pending</button><button type="button" class="decision-btn approve" data-status="Approved"><i data-lucide="check-circle"></i> Approve</button></div></form></dialog>
+
+<dialog class="panel-dialog" id="apkDialog"><form id="adminApkForm"><div class="dialog-head"><div><small class="overline">APK LIBRARY</small><h3 id="apkDialogTitle">Tambah APK</h3></div><button type="button" class="icon-button" data-close="apkDialog"><i data-lucide="x"></i></button></div><input type="hidden" id="editApkId"><label class="form-label">Nama APK *<input id="adminApkName" required></label><div class="form-row"><label class="form-label">Versi<input id="adminApkVersion"></label><label class="form-label">Ukuran<input id="adminApkSize"></label></div><label class="form-label">Kategori<select id="adminApkCategory"><option>Aplikasi Mod</option><option>Games Mod</option><option>Streaming</option><option>Music</option><option>Tools</option><option>Editor</option><option>Lainnya</option></select></label><label class="form-label">Deskripsi<textarea id="adminApkDescription" rows="2"></textarea></label><label class="form-label">Link download<input id="adminApkLink" type="url" placeholder="https://..."></label><label class="form-label">URL ikon (opsional)<input id="adminApkImage" type="url"></label><label class="form-label">Status<select id="adminApkPublish"><option>Published</option><option>Coming Soon</option></select></label><div class="dialog-actions"><button type="button" class="outline-button" data-close="apkDialog">Batal</button><button type="submit" class="solid-button"><i data-lucide="save"></i> Simpan APK</button></div></form></dialog>
+<dialog class="panel-dialog" id="bugReviewDialog"><form id="bugReviewForm"><div class="dialog-head"><div><small class="overline">BUG REPORT REVIEW</small><h3 id="bugReviewTitle">Laporan Bug</h3></div><button type="button" class="icon-button" data-close="bugReviewDialog"><i data-lucide="x"></i></button></div><input type="hidden" id="bugReviewId"><div class="review-details" id="bugReviewDetails"></div><label class="form-label">Catatan Admin (opsional)<textarea id="bugAdminNote" rows="3" placeholder="Tulis tindak lanjut atau solusi untuk member"></textarea></label><label class="form-label">Status<select id="bugAdminStatus"><option value="New">Baru</option><option value="In Progress">Sedang diproses</option><option value="Resolved">Selesai</option></select></label><div class="dialog-actions"><button type="button" class="outline-button" data-close="bugReviewDialog">Tutup</button><button type="submit" class="solid-button"><i data-lucide="save"></i> Simpan</button></div></form></dialog>
+<div class="toast" id="adminToast"></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script src="firebase-config.js"></script><script src="db.js"></script><script src="admin.js"></script></body></html>

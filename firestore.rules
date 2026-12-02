@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    // Ganti dengan UID akun Admin yang sama seperti firebase-config.js
+    function isAdmin() {
+      return signedIn() && request.auth.uid == "XbpY3a7itkPu9AljNoJ0wcK2hEl1";
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.data.role == "member";
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /requests/{requestId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "Pending"
+        && request.resource.data.name is string
+        && request.resource.data.playStore is string
+        && request.resource.data.modContent is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.playStore.size() > 0
+        && request.resource.data.modContent.size() > 0;
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /bug_reports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == "New"
+        && request.resource.data.appName is string
+        && request.resource.data.bugDescription is string
+        && request.resource.data.notes is string
+        && request.resource.data.appName.size() > 0
+        && request.resource.data.appName.size() <= 100
+        && request.resource.data.bugDescription.size() > 0
+        && request.resource.data.bugDescription.size() <= 2000
+        && request.resource.data.notes.size() <= 2000;
+      allow read: if signedIn()
+        && (resource.data.userId == request.auth.uid || isAdmin());
+      allow update, delete: if isAdmin();
+    }
+
+    match /apk_catalog/{apkId} {
+      allow read: if true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
